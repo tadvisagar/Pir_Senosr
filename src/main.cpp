@@ -9,7 +9,7 @@ void setup()
   pinMode(PIR_PIN, INPUT);
   pinMode(LED_PIN, OUTPUT);
 
-  Serial.println("PIR Sensor Ready Checking..."); // pint
+  Serial.println("PIR Sensor Ready Checking..."); // Initial message
 }
 
 void loop()
@@ -19,13 +19,12 @@ void loop()
   if (motion == HIGH)
   {
     Serial.println("Motion Detected!");
-    digitalWrite(LED_PIN, HIGH); // Turn ON LED
+    digitalWrite(LED_PIN, HIGH); // Turn ON LED when motion is detected
   }
   else
   {
     Serial.println("No Motion");
-    digitalWrite(LED_PIN, LOW); // Turn OFF LED
+    digitalWrite(LED_PIN, LOW); // Turn OFF LED when no motion is detected
   }
-
-  delay(500); // small delay
+  delay(300); // small delay
 }
